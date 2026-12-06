@@ -103,8 +103,14 @@
 
     .store-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .store-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .store-grid { grid-template-columns: 1fr; }
     }
 
     .keys-grid {
@@ -170,10 +176,11 @@
     }
 
     .item-price {
-      font-size: 28px;
-      font-weight: 950;
-      color: var(--brand2);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--muted);
       margin-bottom: 16px;
+      letter-spacing: 0.4px;
     }
 
     .perks-list {
@@ -461,51 +468,100 @@
     <div class="section-heading">⚔️ Server Ranks</div>
     <div class="store-grid">
 
-      <!-- RANK 1: WARRIOR -->
+      <!-- RANK 1: ELITE -->
       <div class="store-card">
         <div>
-          <span class="badge-tag">Starter</span>
-          <h2 class="item-title" style="color:#2EE9A6;">WARRIOR RANK</h2>
-          <div class="item-price">₹79/-</div>
+          <span class="badge-tag">Tier 1</span>
+          <h2 class="item-title" style="color:#2EE9A6;">ELITE RANK</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>✅ Custom <strong>[WARRIOR]</strong> Chat Prefix</li>
-            <li>✅ Access to <strong>/kit warrior</strong></li>
-            <li>✅ <strong>1x Legend Key</strong> on Purchase</li>
+            <li>✅ Custom <strong>[ELITE]</strong> Chat Prefix</li>
+            <li>✅ Access to <strong>/kit elite</strong></li>
+            <li>✅ Exclusive Server Perks</li>
             <li>✅ Priority Queue Access</li>
           </ul>
         </div>
-        <button class="buy-btn" onclick="openCheckout('Warrior Rank', 79, false)">🛒 Buy Now — ₹79</button>
+        <button class="buy-btn" onclick="openCheckout('Elite Rank', 0, false)">🛒 Buy Elite Rank</button>
       </div>
 
-      <!-- RANK 2: LEGEND -->
+      <!-- RANK 2: TITAN -->
       <div class="store-card">
         <div>
-          <span class="badge-tag">Value</span>
-          <h2 class="item-title" style="color:#00B4D8;">LEGEND RANK</h2>
-          <div class="item-price">₹149/-</div>
+          <span class="badge-tag">Tier 2</span>
+          <h2 class="item-title" style="color:#38BDF8;">TITAN RANK</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>✅ Custom <strong>[LEGEND]</strong> Chat Prefix</li>
-            <li>✅ Access to <strong>/kit legend</strong> & <strong>/hat</strong></li>
-            <li>✅ <strong>2x Nova Crate Keys</strong> on Purchase</li>
+            <li>✅ Custom <strong>[TITAN]</strong> Chat Prefix</li>
+            <li>✅ Access to <strong>/kit titan</strong> & <strong>/hat</strong></li>
+            <li>✅ Extra Homes & Vault Space</li>
+            <li>✅ Bonus Crate Keys on Purchase</li>
           </ul>
         </div>
-        <button class="buy-btn" onclick="openCheckout('Legend Rank', 149, false)">🛒 Buy Now — ₹149</button>
+        <button class="buy-btn" onclick="openCheckout('Titan Rank', 0, false)">🛒 Buy Titan Rank</button>
       </div>
 
-      <!-- RANK 3: NOVA -->
-      <div class="store-card popular">
+      <!-- RANK 3: VIP -->
+      <div class="store-card">
         <div>
-          <span class="badge-tag gold">Most Popular</span>
-          <h2 class="item-title" style="color:#FFD700;">NOVA RANK</h2>
-          <div class="item-price" style="color:#FFD700;">₹250/-</div>
+          <span class="badge-tag">Tier 3</span>
+          <h2 class="item-title" style="color:#A855F7;">VIP RANK</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>✅ Custom <strong>[NOVA]</strong> Glowing Prefix</li>
-            <li>✅ Access to <strong>/kit nova</strong> & <strong>/enderchest</strong></li>
+            <li>✅ Custom <strong>[VIP]</strong> Chat Prefix</li>
+            <li>✅ Access to <strong>/kit vip</strong> & <strong>/workbench</strong></li>
             <li>✅ Keep XP on Death Perk</li>
-            <li>✅ <strong>1x Mega Crate Key</strong> on Purchase</li>
+            <li>✅ Bonus Crate Keys on Purchase</li>
           </ul>
         </div>
-        <button class="buy-btn gold-btn" onclick="openCheckout('Nova Rank', 250, false)">👑 Buy Now — ₹250</button>
+        <button class="buy-btn" onclick="openCheckout('VIP Rank', 0, false)">🛒 Buy VIP Rank</button>
+      </div>
+
+      <!-- RANK 4: LEGEND -->
+      <div class="store-card">
+        <div>
+          <span class="badge-tag">Tier 4</span>
+          <h2 class="item-title" style="color:#F43F5E;">LEGEND RANK</h2>
+          <div class="item-price">Price TBA</div>
+          <ul class="perks-list">
+            <li>✅ Custom <strong>[LEGEND]</strong> Chat Prefix</li>
+            <li>✅ Access to <strong>/kit legend</strong> & <strong>/enderchest</strong></li>
+            <li>✅ Nickname & Chat Color Access</li>
+            <li>✅ Rare Crate Keys on Purchase</li>
+          </ul>
+        </div>
+        <button class="buy-btn" onclick="openCheckout('Legend Rank', 0, false)">🛒 Buy Legend Rank</button>
+      </div>
+
+      <!-- RANK 5: GOD -->
+      <div class="store-card">
+        <div>
+          <span class="badge-tag">Tier 5</span>
+          <h2 class="item-title" style="color:#FB923C;">GOD RANK</h2>
+          <div class="item-price">Price TBA</div>
+          <ul class="perks-list">
+            <li>✅ Custom <strong>[GOD]</strong> Glowing Prefix</li>
+            <li>✅ Access to <strong>/kit god</strong> & <strong>/fly</strong> (Lobby/Claim)</li>
+            <li>✅ Maximum Homes & Auction Slots</li>
+            <li>✅ Epic Crate Keys on Purchase</li>
+          </ul>
+        </div>
+        <button class="buy-btn" onclick="openCheckout('God Rank', 0, false)">⚡ Buy God Rank</button>
+      </div>
+
+      <!-- RANK 6: KING -->
+      <div class="store-card popular">
+        <div>
+          <span class="badge-tag gold">Top Rank</span>
+          <h2 class="item-title" style="color:#FFD700;">KING RANK</h2>
+          <div class="item-price" style="color:#FFD700;">Price TBA</div>
+          <ul class="perks-list">
+            <li>✅ Custom <strong>[KING]</strong> Royal Prefix</li>
+            <li>✅ Access to <strong>/kit king</strong> & All Rank Perks</li>
+            <li>✅ Keep Inventory / XP Boosts</li>
+            <li>✅ Mega Crate Keys on Purchase</li>
+          </ul>
+        </div>
+        <button class="buy-btn gold-btn" onclick="openCheckout('King Rank', 0, false)">👑 Buy King Rank</button>
       </div>
 
     </div>
@@ -514,64 +570,64 @@
     <div class="section-heading">🔑 Crate Keys</div>
     <div class="keys-grid">
 
-      <!-- KEY 1: WARRIOR KEY -->
+      <!-- KEY 1: DRAGON KEY -->
       <div class="store-card">
         <div>
-          <span class="badge-tag">Basic</span>
-          <h2 class="item-title" style="color:#2EE9A6;">1x Warrior Key</h2>
-          <div class="item-price">₹2/-</div>
+          <span class="badge-tag">Crate 1</span>
+          <h2 class="item-title" style="color:#2EE9A6;">1x DRAGON KEY</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>🔑 <strong>1x Warrior Crate Key</strong></li>
-            <li>💎 Starter Gear & Tools</li>
+            <li>🔑 <strong>1x Dragon Crate Key</strong></li>
+            <li>🐉 Dragon Gear & Tools</li>
             <li>💰 In-game Money & XP</li>
           </ul>
         </div>
-        <button class="buy-btn" onclick="openCheckout('Warrior Crate Key', 2, true)">🛒 Buy Key — ₹2</button>
+        <button class="buy-btn" onclick="openCheckout('Dragon Key', 0, true)">🛒 Buy Dragon Key</button>
       </div>
 
-      <!-- KEY 2: LEGEND KEY -->
+      <!-- KEY 2: MATRIX KEY -->
       <div class="store-card">
         <div>
-          <span class="badge-tag">Rare</span>
-          <h2 class="item-title" style="color:#00B4D8;">1x Legend Key</h2>
-          <div class="item-price">₹4/-</div>
+          <span class="badge-tag">Crate 2</span>
+          <h2 class="item-title" style="color:#38BDF8;">1x MATRIX KEY</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>🔑 <strong>1x Legend Crate Key</strong></li>
-            <li>⚔️ Enchanted Diamond Gear</li>
+            <li>🔑 <strong>1x Matrix Crate Key</strong></li>
+            <li>⚔️ Enchanted Combat Gear</li>
             <li>✨ Custom Enchant Books</li>
           </ul>
         </div>
-        <button class="buy-btn" onclick="openCheckout('Legend Crate Key', 4, true)">🛒 Buy Key — ₹4</button>
+        <button class="buy-btn" onclick="openCheckout('Matrix Key', 0, true)">🛒 Buy Matrix Key</button>
       </div>
 
-      <!-- KEY 3: NOVA KEY -->
+      <!-- KEY 3: MONTHLY KEY -->
       <div class="store-card">
         <div>
-          <span class="badge-tag">Epic</span>
-          <h2 class="item-title" style="color:#E92EA6;">1x Nova Key</h2>
-          <div class="item-price">₹5/-</div>
+          <span class="badge-tag">Limited</span>
+          <h2 class="item-title" style="color:#E92EA6;">1x MONTHLY KEY</h2>
+          <div class="item-price">Price TBA</div>
           <ul class="perks-list">
-            <li>🔑 <strong>1x Nova Crate Key</strong></li>
-            <li>🛡️ Netherite Gear & Totems</li>
-            <li>⚡ Rare Server Items</li>
+            <li>🔑 <strong>1x Monthly Crate Key</strong></li>
+            <li>🛡️ Exclusive Monthly Loot</li>
+            <li>⚡ Limited Edition Items</li>
           </ul>
         </div>
-        <button class="buy-btn" onclick="openCheckout('Nova Crate Key', 5, true)">🛒 Buy Key — ₹5</button>
+        <button class="buy-btn" onclick="openCheckout('Monthly Key', 0, true)">🛒 Buy Monthly Key</button>
       </div>
 
       <!-- KEY 4: MEGA KEY -->
       <div class="store-card popular">
         <div>
           <span class="badge-tag gold">Best Loot</span>
-          <h2 class="item-title" style="color:#FFD700;">1x Mega Key</h2>
-          <div class="item-price" style="color:#FFD700;">₹10/-</div>
+          <h2 class="item-title" style="color:#FFD700;">1x MEGA KEY</h2>
+          <div class="item-price" style="color:#FFD700;">Price TBA</div>
           <ul class="perks-list">
             <li>🔑 <strong>1x Mega Crate Key</strong></li>
             <li>🔥 OP Custom Weapons & Armor</li>
             <li>🏆 Highest Jackpot Reward Chance</li>
           </ul>
         </div>
-        <button class="buy-btn gold-btn" onclick="openCheckout('Mega Crate Key', 10, true)">🔥 Buy Mega Key — ₹10</button>
+        <button class="buy-btn gold-btn" onclick="openCheckout('Mega Key', 0, true)">🔥 Buy Mega Key</button>
       </div>
 
     </div>
@@ -615,7 +671,7 @@
 
         <div class="total-banner">
           <span>Total Amount:</span>
-          <span id="totalPriceDisplay" style="color:#2EE9A6; font-size:20px;">₹0</span>
+          <span id="totalPriceDisplay" style="color:#2EE9A6; font-size:18px;">Price TBA</span>
         </div>
 
         <button type="button" class="buy-btn" onclick="goToPayment()">Proceed to UPI Payment ➔</button>
@@ -624,7 +680,7 @@
       <!-- STEP 2: SCAN FAMPAY QR, ENTER UTR & UPLOAD SCREENSHOT -->
       <div id="stepPayment" style="display:none;">
         <p style="text-align:center; font-size:13px; color:var(--muted); margin:0 0 10px;">
-          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:#2EE9A6;">₹0</strong>
+          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:#2EE9A6;">Price TBA</strong>
         </p>
 
         <div class="fampay-qr-container">
@@ -679,6 +735,10 @@
     let allowMultiple = false;
     let selectedScreenshotFile = null;
 
+    function formatPrice(amount) {
+      return amount > 0 ? `₹${amount}/-` : "Price TBA";
+    }
+
     function openCheckout(itemName, price, isKey) {
       currentItem = itemName;
       unitPrice = price;
@@ -716,7 +776,7 @@
 
     function updateTotal() {
       const total = unitPrice * currentQty;
-      document.getElementById('totalPriceDisplay').textContent = "₹" + total + "/-";
+      document.getElementById('totalPriceDisplay').textContent = formatPrice(total);
     }
 
     function copyUpiId() {
@@ -742,9 +802,10 @@
 
       const total = unitPrice * currentQty;
       const note = encodeURIComponent(`${ign} (${discord}) - ${currentQty}x ${currentItem}`);
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${total}&cu=INR&tn=${note}`;
+      const amountParam = total > 0 ? `&am=${total}` : "";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}${amountParam}&cu=INR&tn=${note}`;
 
-      document.getElementById('payAmountText').textContent = "₹" + total + "/-";
+      document.getElementById('payAmountText').textContent = formatPrice(total);
       document.getElementById('upiDirectLink').href = upiUrl;
 
       document.getElementById('stepDetails').style.display = "none";
@@ -794,6 +855,7 @@
       const ign = document.getElementById('mcUsername').value.trim();
       const discord = document.getElementById('discordUser').value.trim();
       const total = unitPrice * currentQty;
+      const priceText = formatPrice(total);
       const orderId = "NK-" + Math.floor(100000 + Math.random() * 900000);
 
       const btn = document.getElementById('confirmPayBtn');
@@ -814,7 +876,7 @@
                 { name: "Minecraft IGN", value: `\`${ign}\``, inline: true },
                 { name: "Discord Username", value: `\`${discord}\``, inline: true },
                 { name: "Item Purchased", value: `**${currentQty}x ${currentItem}**`, inline: true },
-                { name: "Amount Paid", value: `**₹${total}/-**`, inline: true },
+                { name: "Amount Paid", value: `**${priceText}**`, inline: true },
                 { name: "UTR / Ref ID", value: `\`${utr}\``, inline: true }
               ],
               image: {
@@ -845,7 +907,7 @@
         <strong>Minecraft (IGN):</strong> ${ign}<br>
         <strong>Discord:</strong> ${discord}<br>
         <strong>Item:</strong> ${currentQty}x ${currentItem}<br>
-        <strong>Amount Paid:</strong> ₹${total}/-<br>
+        <strong>Amount:</strong> ${priceText}<br>
         <strong>UTR ID:</strong> ${utr}<br>
         <strong>Screenshot:</strong> <span style="color:#2EE9A6;">Uploaded ✓</span><br>
         <strong>Status:</strong> <span style="color:#2EE9A6; font-weight:800;">Payment Done (Delivering Soon)</span>

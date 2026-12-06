@@ -7,221 +7,230 @@
   <link rel="icon" type="image/png" href="assets/nukenova-logo.png" />
 
   <style>
-    :root{
-      --bg0:#05070E;
-      --bg1:#0A0F1F;
-      --card-bg: rgba(13, 19, 38, 0.72);
-      --text:#F1F5FF;
-      --muted:#94A3B8;
-      --brand:#7C5CFF;
-      --brand2:#2EE9A6;
-      --pink:#E92EA6;
-      --gold:#FFD700;
-      --border: rgba(255,255,255,0.1);
-      --radius: 22px;
+    :root {
+      --bg-base: #090A0F;
+      --surface-1: #11131C;
+      --surface-2: #171A26;
+      --surface-hover: #1D2130;
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+      --gold: #F59E0B;
+      --gold-light: #FCD34D;
+      --emerald: #10B981;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --radius: 20px;
     }
 
-    *{ box-sizing: border-box; }
-    body{
-      margin:0;
-      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background: var(--bg0);
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 26px 20px 70px;
+      padding: 24px 20px 80px;
       overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    /* Ambient Mesh + Background Image */
+    /* Subtle Ambient Background */
     .site-bg {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       z-index: -2;
       background: url('assets/bg.jpg') no-repeat center center fixed;
       background-size: cover;
-      opacity: 0.24;
+      opacity: 0.14;
+      filter: grayscale(35%);
       pointer-events: none;
     }
-    .ambient-glow {
+    .luxury-vignette {
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 15% 15%, rgba(124, 92, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(46, 233, 166, 0.12), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(233, 46, 166, 0.12), transparent 45%);
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 90%, rgba(16, 185, 129, 0.08), transparent);
       pointer-events: none;
     }
 
-    .container { max-width: 1200px; margin: 0 auto; }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
 
-    /* Top Glass Navbar */
-    .nav-bar {
+    /* Clean Minimalist Topbar */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 34px;
       padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(13, 19, 38, 0.65);
+      background: rgba(17, 19, 28, 0.78);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      margin-bottom: 32px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .nav-brand {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 0.5px;
+      gap: 12px;
     }
-    .nav-brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+    .brand-group img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      color: #FFF;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
     }
 
-    .nav-actions {
+    .top-links {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-
-    .back-btn {
-      padding: 9px 16px;
-      border-radius: 11px;
+    .nav-pill {
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      font-weight: 700;
+      color: var(--text-main);
       font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .back-btn:hover {
-      background: rgba(46, 233, 166, 0.14);
-      border-color: rgba(46, 233, 166, 0.45);
+    .nav-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
     }
 
-    /* Hero Banner */
-    .header-box {
+    /* Editorial Store Header */
+    .hero-section {
       text-align: center;
-      margin-bottom: 34px;
-      padding: 34px 20px;
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(19, 27, 54, 0.72) 0%, rgba(10, 15, 31, 0.55) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
-      position: relative;
-      overflow: hidden;
+      max-width: 680px;
+      margin: 0 auto 42px;
     }
-    .header-box::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 20%; right: 20%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #2EE9A6, #7C5CFF, #E92EA6, transparent);
-    }
-    .store-pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(46, 233, 166, 0.12);
-      border: 1px solid rgba(46, 233, 166, 0.35);
-      color: #2EE9A6;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
-    .header-box h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      font-weight: 950;
-      margin: 0 0 10px;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #FFFFFF 15%, #2EE9A6 55%, #7C5CFF 100%);
+    .hero-section h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .hero-section h1 span {
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .header-box p {
-      color: var(--muted);
-      font-size: 15px;
-      font-weight: 500;
-      margin: 0 auto 22px;
-      max-width: 560px;
+    .hero-section p {
+      color: var(--text-sub);
+      font-size: 15.5px;
+      margin: 0 0 24px;
     }
 
-    /* Filter Tabs */
-    .filter-tabs {
+    /* Segmented Category Switcher */
+    .segmented-control {
       display: inline-flex;
-      gap: 8px;
-      padding: 6px;
+      background: var(--surface-1);
+      padding: 5px;
       border-radius: 14px;
-      background: rgba(5, 7, 14, 0.65);
       border: 1px solid var(--border);
+      gap: 4px;
     }
-    .tab-btn {
-      padding: 8px 18px;
+    .seg-btn {
+      padding: 9px 20px;
       border-radius: 10px;
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 13px;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #2EE9A6, #00B4D8);
-      color: #05070E;
-      box-shadow: 0 4px 15px rgba(46, 233, 166, 0.35);
+    .seg-btn:hover {
+      color: #FFF;
+    }
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: #090A0F;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    /* Section Headings */
-    .section-heading {
-      font-size: 20px;
-      font-weight: 900;
-      margin: 38px 0 20px;
+    /* Section Header */
+    .sec-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #FFF;
+      margin: 40px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .section-heading-left {
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.16), transparent);
-      margin-left: 14px;
+    .sec-count {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
-    /* Grids */
-    .store-grid {
+    /* Bento Grids */
+    .ranks-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
     @media (max-width: 960px) {
-      .store-grid { grid-template-columns: repeat(2, 1fr); }
+      .ranks-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 600px) {
-      .store-grid { grid-template-columns: 1fr; }
+    @media (max-width: 620px) {
+      .ranks-grid { grid-template-columns: 1fr; }
     }
 
     .keys-grid {
@@ -232,154 +241,144 @@
     @media (max-width: 1050px) {
       .keys-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
       .keys-grid { grid-template-columns: 1fr; }
     }
 
-    /* Redesigned Tier Cards */
-    .store-card {
-      --accent: #2EE9A6;
-      background: linear-gradient(165deg, rgba(18, 25, 48, 0.85) 0%, rgba(10, 14, 28, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    /* Clean Obsidian Cards */
+    .item-card {
+      --tier-color: #10B981;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
       position: relative;
-      overflow: hidden;
     }
-    .store-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--accent);
-      opacity: 0.85;
-    }
-    .store-card::after {
-      content: "";
-      position: absolute;
-      top: -40px; right: -40px;
-      width: 120px; height: 120px;
-      background: radial-gradient(circle, var(--accent), transparent 70%);
-      opacity: 0.14;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .store-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent);
-    }
-    .store-card:hover::after {
-      opacity: 0.28;
+    .item-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
-    .store-card.popular {
-      border-color: rgba(255, 215, 0, 0.45);
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.12);
+    .item-card.featured {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--surface-1) 45%);
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+    .item-card.featured:hover {
+      border-color: var(--gold);
     }
 
-    .card-top-row {
+    .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
     }
 
-    .tier-icon {
-      width: 40px;
-      height: 40px;
+    .icon-box {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-    }
-
-    .badge-tag {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      background: color-mix(in srgb, var(--accent) 15%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-      color: var(--accent);
-    }
-
-    .item-title {
       font-size: 20px;
-      font-weight: 950;
-      margin: 0 0 8px;
-      color: #FFF;
-      letter-spacing: 0.3px;
     }
 
-    .price-pill {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      padding: 6px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
+    .tier-chip {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--tier-color);
       border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .item-card.featured .tier-chip {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .card-name {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #FFF;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
       margin-bottom: 18px;
     }
-    .item-price {
-      font-size: 26px;
-      font-weight: 950;
-      color: var(--accent);
+    .card-price {
+      font-size: 30px;
+      font-weight: 900;
+      color: #FFF;
+      letter-spacing: -0.02em;
     }
-    .price-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
+    .item-card.featured .card-price {
+      color: var(--gold-light);
+    }
+    .card-term {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 600;
     }
 
-    .perks-list {
+    .perk-items {
       list-style: none;
-      padding: 14px 0 0;
-      margin: 0 0 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 16px 0 0;
+      margin: 0 0 24px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 10px;
       font-size: 13.5px;
       color: #CBD5E1;
-      font-weight: 500;
     }
-    .perks-list li {
+    .perk-items li {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
-    .perk-dot {
-      width: 6px;
-      height: 6px;
+    .check-icon {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
+    .item-card.featured .check-icon {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-light);
+    }
 
-    .buy-btn {
+    .action-btn {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000));
-      color: #050811;
-      font-weight: 950;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: #FFF;
+      font-weight: 700;
       font-size: 13.5px;
-      letter-spacing: 0.3px;
-      text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
@@ -387,38 +386,67 @@
       justify-content: center;
       gap: 8px;
     }
-    .buy-btn:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 45%, transparent);
-    }
-    .buy-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .action-btn:hover {
+      background: #FFFFFF;
+      color: #090A0F;
+      border-color: #FFFFFF;
     }
 
-    .info-banner {
-      margin-top: 46px;
-      padding: 20px 24px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(46, 233, 166, 0.08));
-      border: 1px solid rgba(124, 92, 255, 0.3);
+    .item-card.featured .action-btn {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #090A0F;
+      border-color: transparent;
+      font-weight: 800;
+    }
+    .item-card.featured .action-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Trust Strip Footer */
+    .trust-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+    .trust-box {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-start;
       gap: 12px;
-      text-align: center;
+    }
+    .trust-icon {
+      font-size: 20px;
+      background: var(--surface-2);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .trust-box h4 {
+      margin: 0 0 4px;
       font-size: 14px;
-      color: #E2E8F0;
-      line-height: 1.6;
+      font-weight: 700;
+      color: #FFF;
+    }
+    .trust-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
     }
 
-    /* CHECKOUT MODAL STYLING */
+    /* MODAL STYLING */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 14, 0.88);
-      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 10, 0.85);
+      backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -427,255 +455,257 @@
       overflow-y: auto;
     }
     .modal-box {
-      width: min(460px, 100%);
-      background: linear-gradient(180deg, #101730 0%, #090D1C 100%);
-      border: 1px solid rgba(46, 233, 166, 0.35);
-      border-radius: 24px;
+      width: min(450px, 100%);
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(46, 233, 166, 0.14);
-      position: relative;
-      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      animation: modalFade 0.2s ease-out;
       max-height: 92vh;
       overflow-y: auto;
     }
-    @keyframes popIn {
-      from { transform: scale(0.93) translateY(8px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
     .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .modal-top h3 { margin: 0; font-size: 18px; font-weight: 900; }
-    .close-modal {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #FFF;
-      border-radius: 10px;
-      width: 32px;
-      height: 32px;
+    .modal-top h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-weight: 800;
       cursor: pointer;
-      font-weight: 900;
-      transition: 0.15s;
     }
-    .close-modal:hover {
-      background: rgba(255, 77, 109, 0.25);
-      border-color: #FF4D6D;
+    .close-btn:hover {
+      color: #FFF;
+      border-color: var(--border-strong);
     }
 
-    /* Step Indicator */
-    .step-indicator {
+    .stepper {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
     }
-    .step-bar {
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      transition: 0.25s;
+    .step-item.active {
+      color: var(--gold-light);
     }
-    .step-bar.active {
-      background: linear-gradient(90deg, #2EE9A6, #7C5CFF);
+    .step-sep {
+      opacity: 0.4;
     }
 
-    .form-group { margin-bottom: 14px; }
-    .form-group label {
+    .field-group {
+      margin-bottom: 14px;
+    }
+    .field-group label {
       display: block;
       font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
-    .req-star { color: #FF4D6D; font-weight: 900; }
-    .modal-input {
+    .req { color: #EF4444; }
+    .field-input {
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
       color: #FFF;
       font-size: 14px;
-      font-weight: 600;
       outline: none;
-      transition: 0.2s;
     }
-    .modal-input:focus {
-      border-color: var(--brand2);
-      box-shadow: 0 0 0 3px rgba(46, 233, 166, 0.14);
+    .field-input:focus {
+      border-color: var(--gold);
     }
 
-    /* Custom FamPay QR Card Display */
-    .fampay-qr-container {
-      text-align: center;
-      margin: 0 auto 12px;
-    }
-    .fampay-qr-img {
-      width: 215px;
-      max-width: 100%;
-      border-radius: 16px;
-      border: 2px solid rgba(46, 233, 166, 0.5);
-      box-shadow: 0 0 24px rgba(46, 233, 166, 0.22);
-      display: block;
-      margin: 0 auto 10px;
-    }
-    .upi-copy-pill {
-      display: inline-flex;
+    .qty-box {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(46, 233, 166, 0.35);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #EAF0FF;
-      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
     }
-    .copy-upi-btn {
-      background: #2EE9A6;
-      color: #07101C;
-      border: none;
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 11px;
-      font-weight: 900;
+    .qty-btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .q-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: #FFF;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    /* Screenshot Upload Box */
-    .upload-box {
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      margin: 16px 0;
+      font-weight: 800;
+    }
+
+    .qr-card {
+      text-align: center;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .qr-card img {
+      width: 205px;
+      max-width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .upi-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .copy-pill-btn {
+      background: var(--gold);
+      color: #090A0F;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mobile-pay-btn {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+
+    .dropzone {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      border-radius: 14px;
-      border: 1.5px dashed rgba(46, 233, 166, 0.45);
-      background: rgba(46, 233, 166, 0.05);
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-base);
       cursor: pointer;
       text-align: center;
-      transition: 0.2s;
     }
-    .upload-box:hover {
-      background: rgba(46, 233, 166, 0.12);
-      border-color: #2EE9A6;
+    .dropzone:hover {
+      border-color: var(--gold);
     }
-    .upload-preview {
+    .preview-img {
       max-width: 100%;
-      max-height: 110px;
+      max-height: 105px;
       border-radius: 8px;
       margin-top: 8px;
       display: none;
-      border: 1px solid rgba(255,255,255,0.2);
     }
 
-    .qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
+    .primary-modal-btn {
+      width: 100%;
+      padding: 13px;
       border-radius: 12px;
-      padding: 8px 12px;
-    }
-    .qty-controls { display: flex; align-items: center; gap: 12px; }
-    .qty-btn {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(124,92,255,0.28);
-      color: #FFF;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .total-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(46, 233, 166, 0.1);
-      border: 1px solid rgba(46, 233, 166, 0.3);
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin: 16px 0;
-      font-weight: 900;
-    }
-    .upi-app-link {
-      display: block;
-      text-align: center;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(124, 92, 255, 0.22);
-      border: 1px solid rgba(124, 92, 255, 0.45);
-      color: #E0D7FF;
+      border: none;
+      background: #FFFFFF;
+      color: #090A0F;
       font-weight: 800;
-      font-size: 12.5px;
-      text-decoration: none;
-      margin-bottom: 14px;
-    }
-    .modal-btn-primary {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #2EE9A6, #00B4D8);
-      color: #050811;
-      font-weight: 950;
       font-size: 14px;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .modal-btn-primary:hover {
-      filter: brightness(1.1);
+    .primary-modal-btn:hover {
+      background: #E2E8F0;
     }
-    .modal-btn-gold {
+
+    .gold-modal-btn {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
+      padding: 13px;
+      border-radius: 12px;
       border: none;
-      background: linear-gradient(135deg, #FFD700, #FF8C00);
-      color: #050811;
-      font-weight: 950;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #090A0F;
+      font-weight: 800;
       font-size: 14px;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .modal-btn-gold:disabled {
+    .gold-modal-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .success-screen {
+    .done-box {
       text-align: center;
-      padding: 14px 4px;
+      padding: 10px 4px;
     }
-    .check-circle {
-      width: 64px; height: 64px;
+    .done-badge {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: rgba(46, 233, 166, 0.18);
-      border: 2px solid #2EE9A6;
-      color: #2EE9A6;
-      font-size: 32px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid var(--emerald);
+      color: var(--emerald);
+      font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 12px;
-      box-shadow: 0 0 25px rgba(46, 233, 166, 0.4);
     }
-    .order-receipt {
-      background: rgba(255,255,255,0.04);
+    .receipt-card {
+      background: var(--bg-base);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       text-align: left;
       font-size: 13px;
-      color: #D2DCF5;
+      color: #CBD5E1;
       margin: 14px 0 18px;
       line-height: 1.7;
     }
@@ -684,173 +714,177 @@
 <body>
 
   <div class="site-bg"></div>
-  <div class="ambient-glow"></div>
+  <div class="luxury-vignette"></div>
 
   <div class="container">
-    <!-- Top Glass Navbar -->
-    <div class="nav-bar">
-      <div class="nav-brand">
+    <!-- Minimalist Topbar -->
+    <div class="topbar">
+      <div class="brand-group">
         <img src="assets/nukenova-logo.png" alt="NUKENOVA SMP" />
-        <span>NUKENOVA SMP STORE</span>
+        <div class="brand-text">
+          <span class="brand-title">NUKENOVA SMP</span>
+          <span class="brand-sub">Official Server Store</span>
+        </div>
       </div>
-      <div class="nav-actions">
-        <a href="/" class="back-btn">⬅ Back to Home</a>
-        <a href="https://discord.gg/gMnQehmRKx" target="_blank" class="back-btn">💬 Discord Support</a>
+
+      <div class="top-links">
+        <a href="/" class="nav-pill">← Back to Home</a>
+        <a href="https://discord.gg/gMnQehmRKx" target="_blank" class="nav-pill">💬 Support Discord</a>
       </div>
     </div>
 
-    <!-- Hero Header + Category Filter -->
-    <div class="header-box">
-      <div class="store-pill">⚡ Instant UPI Delivery</div>
-      <h1>NUKENOVA SMP STORE</h1>
-      <p>Upgrade your gameplay with exclusive server Ranks & Crate Keys via instant UPI checkout.</p>
+    <!-- Editorial Store Header -->
+    <div class="hero-section">
+      <div class="eyebrow">👑 Official Ranks & Keys</div>
+      <h1>Elevate Your <span>SMP Experience</span></h1>
+      <p>Unlock exclusive kits, custom prefixes, and rare crate rewards with instant UPI checkout.</p>
 
-      <div class="filter-tabs">
-        <button class="tab-btn active" onclick="filterStore('all', this)">All Items</button>
-        <button class="tab-btn" onclick="filterStore('ranks', this)">⚔️ Server Ranks</button>
-        <button class="tab-btn" onclick="filterStore('keys', this)">🔑 Crate Keys</button>
+      <div class="segmented-control">
+        <button class="seg-btn active" onclick="filterStore('all', this)">All Packages</button>
+        <button class="seg-btn" onclick="filterStore('ranks', this)">Server Ranks</button>
+        <button class="seg-btn" onclick="filterStore('keys', this)">Crate Keys</button>
       </div>
     </div>
 
     <!-- RANKS SECTION -->
     <div id="ranksSection">
-      <div class="section-heading">
-        <div class="section-heading-left">⚔️ Server Ranks</div>
-        <div class="section-line"></div>
+      <div class="sec-header">
+        <h2>⚔️ Server Ranks</h2>
+        <span class="sec-count">6 Tiers Available</span>
       </div>
 
-      <div class="store-grid">
+      <div class="ranks-grid">
 
         <!-- RANK 1: ELITE -->
-        <div class="store-card" style="--accent: #2EE9A6;">
+        <div class="item-card" style="--tier-color: #10B981;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">🛡️</div>
-              <span class="badge-tag">Tier 1</span>
+            <div class="card-head">
+              <div class="icon-box">🛡️</div>
+              <span class="tier-chip">Tier 1</span>
             </div>
-            <h2 class="item-title">ELITE RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹30</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">ELITE RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹30</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[ELITE]</strong> Chat Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit elite</strong></li>
-              <li><span class="perk-dot"></span>Exclusive Server Perks</li>
-              <li><span class="perk-dot"></span>Priority Queue Access</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[ELITE]</strong> Chat Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit elite</strong></li>
+              <li><span class="check-icon">✓</span>Exclusive Server Perks</li>
+              <li><span class="check-icon">✓</span>Priority Queue Access</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Elite Rank', 30, false)">🛒 Buy Now — ₹30</button>
+          <button class="action-btn" onclick="openCheckout('Elite Rank', 30, false)">Select Elite — ₹30</button>
         </div>
 
         <!-- RANK 2: TITAN -->
-        <div class="store-card" style="--accent: #38BDF8;">
+        <div class="item-card" style="--tier-color: #38BDF8;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">⚔️</div>
-              <span class="badge-tag">Tier 2</span>
+            <div class="card-head">
+              <div class="icon-box">⚔️</div>
+              <span class="tier-chip">Tier 2</span>
             </div>
-            <h2 class="item-title">TITAN RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹60</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">TITAN RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹60</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[TITAN]</strong> Chat Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit titan</strong> & <strong>/hat</strong></li>
-              <li><span class="perk-dot"></span>Extra Homes & Vault Space</li>
-              <li><span class="perk-dot"></span>Bonus Crate Keys on Purchase</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[TITAN]</strong> Chat Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit titan</strong> & <strong>/hat</strong></li>
+              <li><span class="check-icon">✓</span>Extra Homes & Vault Space</li>
+              <li><span class="check-icon">✓</span>Bonus Crate Keys on Purchase</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Titan Rank', 60, false)">🛒 Buy Now — ₹60</button>
+          <button class="action-btn" onclick="openCheckout('Titan Rank', 60, false)">Select Titan — ₹60</button>
         </div>
 
         <!-- RANK 3: VIP -->
-        <div class="store-card" style="--accent: #A855F7;">
+        <div class="item-card" style="--tier-color: #A855F7;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">💎</div>
-              <span class="badge-tag">Tier 3</span>
+            <div class="card-head">
+              <div class="icon-box">💎</div>
+              <span class="tier-chip">Tier 3</span>
             </div>
-            <h2 class="item-title">VIP RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹100</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">VIP RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹100</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[VIP]</strong> Chat Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit vip</strong> & <strong>/workbench</strong></li>
-              <li><span class="perk-dot"></span>Keep XP on Death Perk</li>
-              <li><span class="perk-dot"></span>Bonus Crate Keys on Purchase</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[VIP]</strong> Chat Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit vip</strong> & <strong>/workbench</strong></li>
+              <li><span class="check-icon">✓</span>Keep XP on Death Perk</li>
+              <li><span class="check-icon">✓</span>Bonus Crate Keys on Purchase</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('VIP Rank', 100, false)">🛒 Buy Now — ₹100</button>
+          <button class="action-btn" onclick="openCheckout('VIP Rank', 100, false)">Select VIP — ₹100</button>
         </div>
 
         <!-- RANK 4: LEGEND -->
-        <div class="store-card" style="--accent: #F43F5E;">
+        <div class="item-card" style="--tier-color: #F43F5E;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">🔥</div>
-              <span class="badge-tag">Tier 4</span>
+            <div class="card-head">
+              <div class="icon-box">🔥</div>
+              <span class="tier-chip">Tier 4</span>
             </div>
-            <h2 class="item-title">LEGEND RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹120</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">LEGEND RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹120</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[LEGEND]</strong> Chat Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit legend</strong> & <strong>/enderchest</strong></li>
-              <li><span class="perk-dot"></span>Nickname & Chat Color Access</li>
-              <li><span class="perk-dot"></span>Rare Crate Keys on Purchase</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[LEGEND]</strong> Chat Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit legend</strong> & <strong>/enderchest</strong></li>
+              <li><span class="check-icon">✓</span>Nickname & Chat Color Access</li>
+              <li><span class="check-icon">✓</span>Rare Crate Keys on Purchase</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Legend Rank', 120, false)">🛒 Buy Now — ₹120</button>
+          <button class="action-btn" onclick="openCheckout('Legend Rank', 120, false)">Select Legend — ₹120</button>
         </div>
 
         <!-- RANK 5: GOD -->
-        <div class="store-card" style="--accent: #FB923C;">
+        <div class="item-card" style="--tier-color: #FB923C;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">⚡</div>
-              <span class="badge-tag">Tier 5</span>
+            <div class="card-head">
+              <div class="icon-box">⚡</div>
+              <span class="tier-chip">Tier 5</span>
             </div>
-            <h2 class="item-title">GOD RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹200</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">GOD RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹200</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[GOD]</strong> Glowing Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit god</strong> & <strong>/fly</strong> (Lobby/Claim)</li>
-              <li><span class="perk-dot"></span>Maximum Homes & Auction Slots</li>
-              <li><span class="perk-dot"></span>Epic Crate Keys on Purchase</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[GOD]</strong> Glowing Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit god</strong> & <strong>/fly</strong> (Lobby/Claim)</li>
+              <li><span class="check-icon">✓</span>Maximum Homes & Auction Slots</li>
+              <li><span class="check-icon">✓</span>Epic Crate Keys on Purchase</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('God Rank', 200, false)">⚡ Buy Now — ₹200</button>
+          <button class="action-btn" onclick="openCheckout('God Rank', 200, false)">Select God — ₹200</button>
         </div>
 
         <!-- RANK 6: KING -->
-        <div class="store-card popular" style="--accent: #FFD700;">
+        <div class="item-card featured" style="--tier-color: #F59E0B;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">👑</div>
-              <span class="badge-tag">Top Rank</span>
+            <div class="card-head">
+              <div class="icon-box">👑</div>
+              <span class="tier-chip">Top Rank</span>
             </div>
-            <h2 class="item-title">KING RANK</h2>
-            <div class="price-pill">
-              <span class="item-price">₹270</span>
-              <span class="price-sub">/ lifetime</span>
+            <h3 class="card-name">KING RANK</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹270</span>
+              <span class="card-term">/ lifetime</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span>Custom <strong>[KING]</strong> Royal Prefix</li>
-              <li><span class="perk-dot"></span>Access to <strong>/kit king</strong> & All Rank Perks</li>
-              <li><span class="perk-dot"></span>Keep Inventory / XP Boosts</li>
-              <li><span class="perk-dot"></span>Mega Crate Keys on Purchase</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span>Custom <strong>[KING]</strong> Royal Prefix</li>
+              <li><span class="check-icon">✓</span>Access to <strong>/kit king</strong> & All Rank Perks</li>
+              <li><span class="check-icon">✓</span>Keep Inventory / XP Boosts</li>
+              <li><span class="check-icon">✓</span>Mega Crate Keys on Purchase</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('King Rank', 270, false)">👑 Buy Now — ₹270</button>
+          <button class="action-btn" onclick="openCheckout('King Rank', 270, false)">👑 Select King — ₹270</button>
         </div>
 
       </div>
@@ -858,194 +892,217 @@
 
     <!-- CRATE KEYS SECTION -->
     <div id="keysSection">
-      <div class="section-heading">
-        <div class="section-heading-left">🔑 Crate Keys</div>
-        <div class="section-line"></div>
+      <div class="sec-header">
+        <h2>🔑 Crate Keys</h2>
+        <span class="sec-count">4 Crates Available</span>
       </div>
 
       <div class="keys-grid">
 
         <!-- KEY 1: DRAGON KEY -->
-        <div class="store-card" style="--accent: #2EE9A6;">
+        <div class="item-card" style="--tier-color: #10B981;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">🐉</div>
-              <span class="badge-tag">Crate 1</span>
+            <div class="card-head">
+              <div class="icon-box">🐉</div>
+              <span class="tier-chip">Crate 1</span>
             </div>
-            <h2 class="item-title">1x DRAGON KEY</h2>
-            <div class="price-pill">
-              <span class="item-price">₹10</span>
-              <span class="price-sub">/ key</span>
+            <h3 class="card-name">1x DRAGON KEY</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹10</span>
+              <span class="card-term">/ key</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span><strong>1x Dragon Crate Key</strong></li>
-              <li><span class="perk-dot"></span>Dragon Gear & Tools</li>
-              <li><span class="perk-dot"></span>In-game Money & XP</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span><strong>1x Dragon Crate Key</strong></li>
+              <li><span class="check-icon">✓</span>Dragon Gear & Tools</li>
+              <li><span class="check-icon">✓</span>In-game Money & XP</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Dragon Key', 10, true)">🛒 Buy Key — ₹10</button>
+          <button class="action-btn" onclick="openCheckout('Dragon Key', 10, true)">Buy Key — ₹10</button>
         </div>
 
         <!-- KEY 2: MATRIX KEY -->
-        <div class="store-card" style="--accent: #38BDF8;">
+        <div class="item-card" style="--tier-color: #38BDF8;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">💠</div>
-              <span class="badge-tag">Crate 2</span>
+            <div class="card-head">
+              <div class="icon-box">💠</div>
+              <span class="tier-chip">Crate 2</span>
             </div>
-            <h2 class="item-title">1x MATRIX KEY</h2>
-            <div class="price-pill">
-              <span class="item-price">₹15</span>
-              <span class="price-sub">/ key</span>
+            <h3 class="card-name">1x MATRIX KEY</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹15</span>
+              <span class="card-term">/ key</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span><strong>1x Matrix Crate Key</strong></li>
-              <li><span class="perk-dot"></span>Enchanted Combat Gear</li>
-              <li><span class="perk-dot"></span>Custom Enchant Books</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span><strong>1x Matrix Crate Key</strong></li>
+              <li><span class="check-icon">✓</span>Enchanted Combat Gear</li>
+              <li><span class="check-icon">✓</span>Custom Enchant Books</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Matrix Key', 15, true)">🛒 Buy Key — ₹15</button>
+          <button class="action-btn" onclick="openCheckout('Matrix Key', 15, true)">Buy Key — ₹15</button>
         </div>
 
         <!-- KEY 3: MONTHLY KEY -->
-        <div class="store-card" style="--accent: #E92EA6;">
+        <div class="item-card" style="--tier-color: #EC4899;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">🗓️</div>
-              <span class="badge-tag">Limited</span>
+            <div class="card-head">
+              <div class="icon-box">🗓️</div>
+              <span class="tier-chip">Limited</span>
             </div>
-            <h2 class="item-title">1x MONTHLY KEY</h2>
-            <div class="price-pill">
-              <span class="item-price">₹20</span>
-              <span class="price-sub">/ key</span>
+            <h3 class="card-name">1x MONTHLY KEY</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹20</span>
+              <span class="card-term">/ key</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span><strong>1x Monthly Crate Key</strong></li>
-              <li><span class="perk-dot"></span>Exclusive Monthly Loot</li>
-              <li><span class="perk-dot"></span>Limited Edition Items</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span><strong>1x Monthly Crate Key</strong></li>
+              <li><span class="check-icon">✓</span>Exclusive Monthly Loot</li>
+              <li><span class="check-icon">✓</span>Limited Edition Items</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Monthly Key', 20, true)">🛒 Buy Key — ₹20</button>
+          <button class="action-btn" onclick="openCheckout('Monthly Key', 20, true)">Buy Key — ₹20</button>
         </div>
 
         <!-- KEY 4: MEGA KEY -->
-        <div class="store-card popular" style="--accent: #FFD700;">
+        <div class="item-card featured" style="--tier-color: #F59E0B;">
           <div>
-            <div class="card-top-row">
-              <div class="tier-icon">🏆</div>
-              <span class="badge-tag">Best Loot</span>
+            <div class="card-head">
+              <div class="icon-box">🏆</div>
+              <span class="tier-chip">Best Loot</span>
             </div>
-            <h2 class="item-title">1x MEGA KEY</h2>
-            <div class="price-pill">
-              <span class="item-price">₹15</span>
-              <span class="price-sub">/ key</span>
+            <h3 class="card-name">1x MEGA KEY</h3>
+            <div class="card-price-row">
+              <span class="card-price">₹15</span>
+              <span class="card-term">/ key</span>
             </div>
-            <ul class="perks-list">
-              <li><span class="perk-dot"></span><strong>1x Mega Crate Key</strong></li>
-              <li><span class="perk-dot"></span>OP Custom Weapons & Armor</li>
-              <li><span class="perk-dot"></span>Highest Jackpot Reward Chance</li>
+            <ul class="perk-items">
+              <li><span class="check-icon">✓</span><strong>1x Mega Crate Key</strong></li>
+              <li><span class="check-icon">✓</span>OP Custom Weapons & Armor</li>
+              <li><span class="check-icon">✓</span>Highest Jackpot Chance</li>
             </ul>
           </div>
-          <button class="buy-btn" onclick="openCheckout('Mega Key', 15, true)">🔥 Buy Mega Key — ₹15</button>
+          <button class="action-btn" onclick="openCheckout('Mega Key', 15, true)">🔥 Buy Key — ₹15</button>
         </div>
 
       </div>
     </div>
 
-    <div class="info-banner">
-      <span>⚡ <strong>Instant UPI Checkout:</strong> Select any Rank or Key, enter your Minecraft Username & Discord Username, scan the UPI QR code to pay, and submit your 12-digit UTR number + Payment Screenshot.</span>
+    <!-- Trust & Support Strip -->
+    <div class="trust-grid">
+      <div class="trust-box">
+        <div class="trust-icon">⚡</div>
+        <div>
+          <h4>Direct UPI Payment</h4>
+          <p>Pay seamlessly using FamPay, Paytm, GPay, or PhonePe with zero gateway fees.</p>
+        </div>
+      </div>
+      <div class="trust-box">
+        <div class="trust-icon">🛡️</div>
+        <div>
+          <h4>UTR & Screenshot Proof</h4>
+          <p>Every order is logged immediately to our staff Discord for fast verification.</p>
+        </div>
+      </div>
+      <div class="trust-box">
+        <div class="trust-icon">💬</div>
+        <div>
+          <h4>24/7 Discord Support</h4>
+          <p>Need help with delivery? Open a ticket anytime on our official Discord server.</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- CHECKOUT & PAYMENT DONE MODAL -->
+  <!-- CHECKOUT & PAYMENT MODAL -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3 id="modalHeaderTitle">🛒 Checkout</h3>
-        <button class="close-modal" onclick="closeCheckout()">✕</button>
+        <h3 id="modalHeaderTitle">Checkout</h3>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
       </div>
 
-      <div class="step-indicator">
-        <div class="step-bar active" id="bar1"></div>
-        <div class="step-bar" id="bar2"></div>
-        <div class="step-bar" id="bar3"></div>
+      <div class="stepper">
+        <span class="step-item active" id="st1">1. Player Info</span>
+        <span class="step-sep">›</span>
+        <span class="step-item" id="st2">2. UPI Payment</span>
+        <span class="step-sep">›</span>
+        <span class="step-item" id="st3">3. Confirmed</span>
       </div>
 
       <!-- STEP 1: ENTER IGN, DISCORD & QUANTITY -->
       <div id="stepDetails">
-        <div class="form-group">
-          <label>Minecraft Username (IGN) <span class="req-star">*</span></label>
-          <input type="text" id="mcUsername" class="modal-input" placeholder="e.g. NP_ANKUSH" required />
+        <div class="field-group">
+          <label>Minecraft Username (IGN) <span class="req">*</span></label>
+          <input type="text" id="mcUsername" class="field-input" placeholder="e.g. NP_ANKUSH" required />
         </div>
 
-        <div class="form-group">
-          <label>Discord Username <span class="req-star">*</span></label>
-          <input type="text" id="discordUser" class="modal-input" placeholder="e.g. novayt_227" required />
+        <div class="field-group">
+          <label>Discord Username <span class="req">*</span></label>
+          <input type="text" id="discordUser" class="field-input" placeholder="e.g. novayt_227" required />
         </div>
 
-        <div class="form-group" id="qtySection">
+        <div class="field-group" id="qtySection">
           <label>Quantity</label>
-          <div class="qty-row">
-            <span id="selectedItemLabel" style="font-weight:800; font-size:14px;">Item</span>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
-              <span id="qtyValue" style="font-weight:900; font-size:16px;">1</span>
-              <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+          <div class="qty-box">
+            <span id="selectedItemLabel" style="font-weight:700; font-size:14px;">Item</span>
+            <div class="qty-btns">
+              <button type="button" class="q-btn" onclick="changeQty(-1)">−</button>
+              <span id="qtyValue" style="font-weight:800; font-size:15px;">1</span>
+              <button type="button" class="q-btn" onclick="changeQty(1)">+</button>
             </div>
           </div>
         </div>
 
-        <div class="total-banner">
-          <span>Total Amount:</span>
-          <span id="totalPriceDisplay" style="color:#2EE9A6; font-size:20px;">₹0/-</span>
+        <div class="summary-strip">
+          <span>Total Payable</span>
+          <span id="totalPriceDisplay" style="color:var(--gold-light); font-size:20px;">₹0/-</span>
         </div>
 
-        <button type="button" class="modal-btn-primary" onclick="goToPayment()">Proceed to UPI Payment ➔</button>
+        <button type="button" class="primary-modal-btn" onclick="goToPayment()">Continue to Payment →</button>
       </div>
 
       <!-- STEP 2: SCAN FAMPAY QR, ENTER UTR & UPLOAD SCREENSHOT -->
       <div id="stepPayment" style="display:none;">
-        <p style="text-align:center; font-size:13px; color:var(--muted); margin:0 0 10px;">
-          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:#2EE9A6;">₹0/-</strong>
+        <p style="text-align:center; font-size:13px; color:var(--text-sub); margin:0 0 12px;">
+          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:var(--gold-light);">₹0/-</strong>
         </p>
 
-        <div class="fampay-qr-container">
-          <img src="assets/fampay-qr.jpg" alt="Scan FamPay QR Code" class="fampay-qr-img" />
-          <div class="upi-copy-pill">
-            <span>UPI: <strong style="color:#2EE9A6;">sarkar147@fam</strong></span>
-            <button type="button" class="copy-upi-btn" id="copyUpiBtn" onclick="copyUpiId()">Copy</button>
+        <div class="qr-card">
+          <img src="assets/fampay-qr.jpg" alt="Scan FamPay QR Code" />
+          <div class="upi-bar">
+            <span>UPI: <strong style="color:var(--gold-light);">sarkar147@fam</strong></span>
+            <button type="button" class="copy-pill-btn" id="copyUpiBtn" onclick="copyUpiId()">Copy</button>
           </div>
         </div>
 
-        <a id="upiDirectLink" href="#" class="upi-app-link">📱 Open UPI App Directly (Mobile)</a>
+        <a id="upiDirectLink" href="#" class="mobile-pay-btn">📱 Open UPI App Directly (Mobile)</a>
 
-        <div class="form-group">
-          <label>Enter 12-Digit UPI Transaction / UTR ID <span class="req-star">*</span></label>
-          <input type="text" id="utrInput" class="modal-input" placeholder="e.g. 433219847561" maxlength="16" required />
+        <div class="field-group">
+          <label>12-Digit UPI Transaction / UTR ID <span class="req">*</span></label>
+          <input type="text" id="utrInput" class="field-input" placeholder="e.g. 433219847561" maxlength="16" required />
         </div>
 
-        <div class="form-group">
-          <label>Upload Payment Screenshot <span class="req-star">*</span></label>
-          <label class="upload-box" for="screenshotInput">
-            <span id="uploadLabelText" style="font-size:13px; font-weight:800; color:#2EE9A6;">📸 Click to Upload Payment Screenshot</span>
-            <span style="font-size:11px; color:var(--muted); margin-top:3px;">PNG, JPG, JPEG supported</span>
-            <img id="screenshotPreview" class="upload-preview" alt="Screenshot Preview" />
+        <div class="field-group">
+          <label>Upload Payment Screenshot <span class="req">*</span></label>
+          <label class="dropzone" for="screenshotInput">
+            <span id="uploadLabelText" style="font-size:13px; font-weight:700; color:var(--gold-light);">📸 Click to Upload Screenshot</span>
+            <span style="font-size:11.5px; color:var(--text-sub); margin-top:3px;">PNG, JPG, JPEG (Max 8MB)</span>
+            <img id="screenshotPreview" class="preview-img" alt="Screenshot Preview" />
           </label>
           <input type="file" id="screenshotInput" accept="image/*" style="display:none;" onchange="handleScreenshotSelect(event)" />
         </div>
 
-        <button type="button" class="modal-btn-gold" id="confirmPayBtn" onclick="confirmPayment()">✅ I Have Paid — Verify Order</button>
+        <button type="button" class="gold-modal-btn" id="confirmPayBtn" onclick="confirmPayment()">✓ Submit & Verify Order</button>
       </div>
 
       <!-- STEP 3: PAYMENT DONE SCREEN -->
-      <div id="stepDone" class="success-screen" style="display:none;">
-        <div class="check-circle">✓</div>
-        <h2 style="margin:0 0 6px; color:#2EE9A6; font-weight:950;">Payment Done!</h2>
-        <p style="margin:0; font-size:13.5px; color:var(--muted);">Your order & payment screenshot have been sent to NUKENOVA SMP staff.</p>
+      <div id="stepDone" class="done-box" style="display:none;">
+        <div class="done-badge">✓</div>
+        <h2 style="margin:0 0 6px; color:#FFF; font-weight:800;">Payment Submitted!</h2>
+        <p style="margin:0; font-size:13px; color:var(--text-sub);">Your order & payment screenshot have been sent to NUKENOVA SMP staff.</p>
 
-        <div class="order-receipt" id="receiptBox"></div>
+        <div class="receipt-card" id="receiptBox"></div>
 
-        <button type="button" class="modal-btn-primary" onclick="closeCheckout()">Done & Return to Store</button>
+        <button type="button" class="primary-modal-btn" onclick="closeCheckout()">Back to Store</button>
       </div>
     </div>
   </div>
@@ -1062,7 +1119,7 @@
     let selectedScreenshotFile = null;
 
     function filterStore(category, btnEl) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
 
       const ranksSec = document.getElementById('ranksSection');
@@ -1080,10 +1137,10 @@
       }
     }
 
-    function setStepBars(step) {
-      document.getElementById('bar1').classList.toggle('active', step >= 1);
-      document.getElementById('bar2').classList.toggle('active', step >= 2);
-      document.getElementById('bar3').classList.toggle('active', step >= 3);
+    function setStepper(step) {
+      document.getElementById('st1').classList.toggle('active', step >= 1);
+      document.getElementById('st2').classList.toggle('active', step >= 2);
+      document.getElementById('st3').classList.toggle('active', step >= 3);
     }
 
     function openCheckout(itemName, price, isKey) {
@@ -1093,17 +1150,17 @@
       allowMultiple = isKey;
       selectedScreenshotFile = null;
 
-      document.getElementById('modalHeaderTitle').textContent = "🛒 " + itemName;
+      document.getElementById('modalHeaderTitle').textContent = itemName;
       document.getElementById('selectedItemLabel').textContent = itemName;
       document.getElementById('qtyValue').textContent = "1";
       document.getElementById('qtySection').style.display = isKey ? "block" : "none";
       document.getElementById('utrInput').value = "";
       document.getElementById('screenshotInput').value = "";
       document.getElementById('screenshotPreview').style.display = "none";
-      document.getElementById('uploadLabelText').textContent = "📸 Click to Upload Payment Screenshot";
+      document.getElementById('uploadLabelText').textContent = "📸 Click to Upload Screenshot";
 
       updateTotal();
-      setStepBars(1);
+      setStepper(1);
 
       document.getElementById('stepDetails').style.display = "block";
       document.getElementById('stepPayment').style.display = "none";
@@ -1155,7 +1212,7 @@
       document.getElementById('payAmountText').textContent = `₹${total}/-`;
       document.getElementById('upiDirectLink').href = upiUrl;
 
-      setStepBars(2);
+      setStepper(2);
       document.getElementById('stepDetails').style.display = "none";
       document.getElementById('stepPayment').style.display = "block";
     }
@@ -1247,7 +1304,7 @@
         }
       }
 
-      btn.textContent = "✅ I Have Paid — Verify Order";
+      btn.textContent = "✓ Submit & Verify Order";
       btn.disabled = false;
 
       document.getElementById('receiptBox').innerHTML = `
@@ -1257,11 +1314,11 @@
         <strong>Item:</strong> ${currentQty}x ${currentItem}<br>
         <strong>Amount Paid:</strong> ${priceText}<br>
         <strong>UTR ID:</strong> ${utr}<br>
-        <strong>Screenshot:</strong> <span style="color:#2EE9A6;">Uploaded ✓</span><br>
-        <strong>Status:</strong> <span style="color:#2EE9A6; font-weight:800;">Payment Done (Delivering Soon)</span>
+        <strong>Screenshot:</strong> <span style="color:var(--emerald);">Uploaded ✓</span><br>
+        <strong>Status:</strong> <span style="color:var(--emerald); font-weight:700;">Payment Done (Delivering Soon)</span>
       `;
 
-      setStepBars(3);
+      setStepper(3);
       document.getElementById('stepPayment').style.display = "none";
       document.getElementById('stepDone').style.display = "block";
     }

@@ -270,7 +270,6 @@
       box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.45);
     }
 
-    /* Enchantment Glint Sweep on Hover */
     .rank-card::before {
       content: "";
       position: absolute;
@@ -382,7 +381,6 @@
       flex-shrink: 0;
     }
 
-    /* 3D Extruded Minecraft Buy Button */
     .mc-buy-btn {
       width: 100%;
       padding: 13px 16px;
@@ -1058,7 +1056,7 @@
 
         <div class="f-group">
           <label>12-Digit UPI Transaction / UTR ID <span class="req">*</span></label>
-          <input type="text" id="utrInput" class="f-input" placeholder="e.g. 433219847561" maxlength="16" required />
+          <input type="text" id="utrInput" class="f-input" placeholder="e.g. 433219847561" maxlength="12" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required />
         </div>
 
         <div class="f-group">
@@ -1210,10 +1208,26 @@
 
     async function confirmPayment() {
       const utr = document.getElementById('utrInput').value.trim();
-      if (utr.length < 8) {
-        alert("Please enter a valid 12-digit UPI Transaction / UTR ID!");
+
+      // 1. Strictly 12 digits check
+      if (!/^\d{12}$/.test(utr)) {
+        alert("❌ Invalid UTR! UPI Transaction / UTR ID must be exactly 12 digits (numbers only).");
         return;
       }
+
+      // 2. Fake repeated/sequential digits block
+      if (/^(\d)\1{11}$/.test(utr) || utr === "123456789012") {
+        alert("❌ Fake UTR detected! Please enter your real 12-digit FamPay/UPI Reference ID.");
+        return;
+      }
+
+      // 3. Duplicate UTR check
+      let usedUtrs = JSON.parse(localStorage.getItem('nk_used_utrs') || '[]');
+      if (usedUtrs.includes(utr)) {
+        alert("❌ This UTR ID has already been submitted! Duplicate orders are not allowed.");
+        return;
+      }
+
       if (!selectedScreenshotFile) {
         alert("Please upload your Payment Screenshot before submitting!");
         return;
@@ -1260,6 +1274,9 @@
 
       btn.textContent = "✅ I Have Paid — Verify Order";
       btn.disabled = false;
+
+      usedUtrs.push(utr);
+      localStorage.setItem('nk_used_utrs', JSON.stringify(usedUtrs));
 
       document.getElementById('receiptBox').innerHTML = `
         <strong>Order ID:</strong> ${orderId}<br>

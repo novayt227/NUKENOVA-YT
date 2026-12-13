@@ -407,7 +407,7 @@
       box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.32);
     }
 
-    /* Crate Keys Pedestal Grid */
+    /* Crate Keys & Shards Pedestal Grid */
     .keys-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -462,7 +462,7 @@
       margin: 0 0 4px;
     }
     .key-price {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--c);
       margin-bottom: 14px;
@@ -727,13 +727,14 @@
     <div class="hero-banner">
       <div class="hero-left">
         <div class="server-ip-chip">🟢 play.nukenova.net • Instant UPI</div>
-        <h1>Server Ranks & Crate Keys</h1>
-        <p>Select any rank to preview your in-game chat tag, then checkout instantly via UPI.</p>
+        <h1>Ranks, Keys & Shards</h1>
+        <p>Select any rank to preview your in-game chat tag, or grab Crate Keys & Shards instantly via UPI.</p>
 
         <div class="filter-row">
           <button class="filter-btn active" onclick="filterItems('all', this)">All Items</button>
           <button class="filter-btn" onclick="filterItems('ranks', this)">⚔️ Ranks (6)</button>
           <button class="filter-btn" onclick="filterItems('keys', this)">🔑 Keys (4)</button>
+          <button class="filter-btn" onclick="filterItems('shards', this)">💎 Shards (4)</button>
         </div>
       </div>
 
@@ -996,6 +997,78 @@
 
       </div>
     </div>
+
+    <!-- SHARDS SHOP SECTION -->
+    <div id="shardsWrap">
+      <div class="sec-title">
+        <h2 class="pixel-font">💎 SHARDS SHOP</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="keys-grid">
+
+        <!-- 1. 100 SHARDS -->
+        <div class="key-card" style="--c: #2EE9A6;">
+          <div>
+            <div class="crate-orb">🔹</div>
+            <h3 class="key-title">100 SHARDS</h3>
+            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <ul class="key-perks">
+              <li>100x Server Shards</li>
+              <li>Spend in /shardshop</li>
+              <li>Instant In-Game Credit</li>
+            </ul>
+          </div>
+          <button class="mc-buy-btn" onclick="openCheckout('100 Shards', 0, true)">💎 Buy 100 Shards</button>
+        </div>
+
+        <!-- 2. 250 SHARDS -->
+        <div class="key-card" style="--c: #38BDF8;">
+          <div>
+            <div class="crate-orb">💠</div>
+            <h3 class="key-title">250 SHARDS</h3>
+            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <ul class="key-perks">
+              <li>250x Server Shards</li>
+              <li>Unlock Special Gear & Keys</li>
+              <li>Instant In-Game Credit</li>
+            </ul>
+          </div>
+          <button class="mc-buy-btn" onclick="openCheckout('250 Shards', 0, true)">💎 Buy 250 Shards</button>
+        </div>
+
+        <!-- 3. 500 SHARDS -->
+        <div class="key-card" style="--c: #C084FC;">
+          <div>
+            <div class="crate-orb">🔮</div>
+            <h3 class="key-title">500 SHARDS</h3>
+            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <ul class="key-perks">
+              <li>500x Server Shards</li>
+              <li>Great Value Shard Bundle</li>
+              <li>Instant In-Game Credit</li>
+            </ul>
+          </div>
+          <button class="mc-buy-btn" onclick="openCheckout('500 Shards', 0, true)">💎 Buy 500 Shards</button>
+        </div>
+
+        <!-- 4. 1000 SHARDS -->
+        <div class="key-card" style="--c: #FFCA28;">
+          <div>
+            <div class="crate-orb">👑</div>
+            <h3 class="key-title">1000 SHARDS</h3>
+            <div class="key-price" style="color:var(--gold); font-size:19px;">Price TBA</div>
+            <ul class="key-perks">
+              <li>1000x Server Shards</li>
+              <li>Mega Shard Vault Pack</li>
+              <li>Instant In-Game Credit</li>
+            </ul>
+          </div>
+          <button class="mc-buy-btn" onclick="openCheckout('1000 Shards', 0, true)">🔥 Buy 1000 Shards</button>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <!-- CHECKOUT MODAL -->
@@ -1032,7 +1105,7 @@
 
         <div class="total-box">
           <span>Total Amount</span>
-          <span id="totalPriceDisplay" style="color:var(--emerald); font-size:20px;">₹0/-</span>
+          <span id="totalPriceDisplay" style="color:var(--emerald); font-size:20px;">Price TBA</span>
         </div>
 
         <button type="button" class="mc-buy-btn" style="--c:#2EE9A6;" onclick="goToPayment()">Proceed to UPI Payment ➔</button>
@@ -1041,7 +1114,7 @@
       <!-- STEP 2 -->
       <div id="stepPayment" style="display:none;">
         <p style="text-align:center; font-size:13px; color:var(--muted); margin:0 0 12px;">
-          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:var(--emerald);">₹0/-</strong>
+          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:var(--emerald);">Price TBA</strong>
         </p>
 
         <div class="qr-wrap">
@@ -1098,6 +1171,10 @@
     let allowMultiple = false;
     let selectedScreenshotFile = null;
 
+    function formatPrice(amount) {
+      return amount > 0 ? `₹${amount}/-` : "Price TBA";
+    }
+
     function previewChat(prefix, color) {
       const badge = document.getElementById('chatBadge');
       const line = document.getElementById('chatPreviewLine');
@@ -1111,6 +1188,7 @@
       btn.classList.add('active');
       document.getElementById('ranksWrap').style.display = (cat === 'all' || cat === 'ranks') ? 'block' : 'none';
       document.getElementById('keysWrap').style.display = (cat === 'all' || cat === 'keys') ? 'block' : 'none';
+      document.getElementById('shardsWrap').style.display = (cat === 'all' || cat === 'shards') ? 'block' : 'none';
     }
 
     function openCheckout(itemName, price, isKey) {
@@ -1148,7 +1226,7 @@
     }
 
     function updateTotal() {
-      document.getElementById('totalPriceDisplay').textContent = `₹${unitPrice * currentQty}/-`;
+      document.getElementById('totalPriceDisplay').textContent = formatPrice(unitPrice * currentQty);
     }
 
     function copyUpiId() {
@@ -1173,9 +1251,10 @@
 
       const total = unitPrice * currentQty;
       const note = encodeURIComponent(`${ign} (${discord}) - ${currentQty}x ${currentItem}`);
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${total}&cu=INR&tn=${note}`;
+      const amountParam = total > 0 ? `&am=${total}` : "";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}${amountParam}&cu=INR&tn=${note}`;
 
-      document.getElementById('payAmountText').textContent = `₹${total}/-`;
+      document.getElementById('payAmountText').textContent = formatPrice(total);
       document.getElementById('upiDirectLink').href = upiUrl;
 
       document.getElementById('stepDetails').style.display = "none";
@@ -1209,19 +1288,16 @@
     async function confirmPayment() {
       const utr = document.getElementById('utrInput').value.trim();
 
-      // 1. Strictly 12 digits check
       if (!/^\d{12}$/.test(utr)) {
         alert("❌ Invalid UTR! UPI Transaction / UTR ID must be exactly 12 digits (numbers only).");
         return;
       }
 
-      // 2. Fake repeated/sequential digits block
       if (/^(\d)\1{11}$/.test(utr) || utr === "123456789012") {
         alert("❌ Fake UTR detected! Please enter your real 12-digit FamPay/UPI Reference ID.");
         return;
       }
 
-      // 3. Duplicate UTR check
       let usedUtrs = JSON.parse(localStorage.getItem('nk_used_utrs') || '[]');
       if (usedUtrs.includes(utr)) {
         alert("❌ This UTR ID has already been submitted! Duplicate orders are not allowed.");
@@ -1236,7 +1312,7 @@
       const ign = document.getElementById('mcUsername').value.trim();
       const discord = document.getElementById('discordUser').value.trim();
       const total = unitPrice * currentQty;
-      const priceText = `₹${total}/-`;
+      const priceText = formatPrice(total);
       const orderId = "NK-" + Math.floor(100000 + Math.random() * 900000);
 
       const btn = document.getElementById('confirmPayBtn');

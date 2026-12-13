@@ -462,7 +462,7 @@
       margin: 0 0 4px;
     }
     .key-price {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--c);
       margin-bottom: 14px;
@@ -478,7 +478,7 @@
       gap: 6px;
     }
 
-    /* CHECKOUT MODAL */
+    /* CHECKOUT & COUPON MODAL */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -548,6 +548,31 @@
       outline: none;
     }
     .f-input:focus { border-color: var(--emerald); }
+
+    /* Coupon Input Row in Checkout */
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+    }
+    .coupon-apply-btn {
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      box-shadow: inset 0 -3px 0 #B45309;
+      color: #060911;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .coupon-apply-btn:hover { filter: brightness(1.08); }
+    .coupon-msg {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
 
     .qty-bar {
       display: flex;
@@ -664,6 +689,37 @@
       color: #CBD5E1;
       margin: 14px 0 18px;
       line-height: 1.7;
+    }
+
+    /* Welcome Coupon Popup Styling */
+    .promo-box {
+      width: min(410px, 100%);
+      background: linear-gradient(180deg, #181E30 0%, #0D111C 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 30px rgba(255, 202, 40, 0.22);
+      animation: popScale 0.22s ease-out;
+      position: relative;
+    }
+    .promo-code-card {
+      background: #080B12;
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .promo-code-text {
+      font-family: 'Silkscreen', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
     }
 
     /* Custom Minecraft Cursor */
@@ -1012,14 +1068,14 @@
           <div>
             <div class="crate-orb">🔹</div>
             <h3 class="key-title">100 SHARDS</h3>
-            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <div class="key-price">₹30 <span style="font-size:12px; color:var(--muted);">/ pack</span></div>
             <ul class="key-perks">
               <li>100x Server Shards</li>
               <li>Spend in /shardshop</li>
               <li>Instant In-Game Credit</li>
             </ul>
           </div>
-          <button class="mc-buy-btn" onclick="openCheckout('100 Shards', 0, true)">💎 Buy 100 Shards</button>
+          <button class="mc-buy-btn" onclick="openCheckout('100 Shards', 30, true)">💎 Buy — ₹30</button>
         </div>
 
         <!-- 2. 250 SHARDS -->
@@ -1027,14 +1083,14 @@
           <div>
             <div class="crate-orb">💠</div>
             <h3 class="key-title">250 SHARDS</h3>
-            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <div class="key-price">₹60 <span style="font-size:12px; color:var(--muted);">/ pack</span></div>
             <ul class="key-perks">
               <li>250x Server Shards</li>
               <li>Unlock Special Gear & Keys</li>
               <li>Instant In-Game Credit</li>
             </ul>
           </div>
-          <button class="mc-buy-btn" onclick="openCheckout('250 Shards', 0, true)">💎 Buy 250 Shards</button>
+          <button class="mc-buy-btn" onclick="openCheckout('250 Shards', 60, true)">💎 Buy — ₹60</button>
         </div>
 
         <!-- 3. 500 SHARDS -->
@@ -1042,14 +1098,14 @@
           <div>
             <div class="crate-orb">🔮</div>
             <h3 class="key-title">500 SHARDS</h3>
-            <div class="key-price" style="color:var(--muted); font-size:19px;">Price TBA</div>
+            <div class="key-price">₹120 <span style="font-size:12px; color:var(--muted);">/ pack</span></div>
             <ul class="key-perks">
               <li>500x Server Shards</li>
               <li>Great Value Shard Bundle</li>
               <li>Instant In-Game Credit</li>
             </ul>
           </div>
-          <button class="mc-buy-btn" onclick="openCheckout('500 Shards', 0, true)">💎 Buy 500 Shards</button>
+          <button class="mc-buy-btn" onclick="openCheckout('500 Shards', 120, true)">💎 Buy — ₹120</button>
         </div>
 
         <!-- 4. 1000 SHARDS -->
@@ -1057,17 +1113,36 @@
           <div>
             <div class="crate-orb">👑</div>
             <h3 class="key-title">1000 SHARDS</h3>
-            <div class="key-price" style="color:var(--gold); font-size:19px;">Price TBA</div>
+            <div class="key-price">₹240 <span style="font-size:12px; color:var(--muted);">/ pack</span></div>
             <ul class="key-perks">
               <li>1000x Server Shards</li>
               <li>Mega Shard Vault Pack</li>
               <li>Instant In-Game Credit</li>
             </ul>
           </div>
-          <button class="mc-buy-btn" onclick="openCheckout('1000 Shards', 0, true)">🔥 Buy 1000 Shards</button>
+          <button class="mc-buy-btn" onclick="openCheckout('1000 Shards', 240, true)">🔥 Buy — ₹240</button>
         </div>
 
       </div>
+    </div>
+  </div>
+
+  <!-- WELCOME COUPON POPUP (FROM HOME PAGE) -->
+  <div class="modal-overlay" id="couponPromoModal">
+    <div class="promo-box">
+      <button class="x-btn" style="position:absolute; top:14px; right:14px;" onclick="closePromoPopup()">✕</button>
+      <div style="font-size:38px; margin-bottom:6px;">🎁</div>
+      <div class="pixel-font" style="font-size:16px; color:var(--gold); font-weight:700;">FIRST PURCHASE OFFER!</div>
+      <p style="color:var(--muted); font-size:13.5px; margin:8px 0 0;">
+        Get <strong style="color:#FFF;">5% OFF</strong> on all Ranks, Crate Keys & Shards! Valid for one-time use on your first purchase.
+      </p>
+
+      <div class="promo-code-card">
+        <span class="promo-code-text" id="promoCodeDisplay">NUKE1</span>
+        <button type="button" class="copy-btn" id="copyPromoBtn" onclick="copyPromoCode()">📋 Copy Code</button>
+      </div>
+
+      <button type="button" class="mc-buy-btn" style="--c:#FFCA28;" onclick="closePromoPopup()">🛒 Claim & Shop Now</button>
     </div>
   </div>
 
@@ -1103,9 +1178,22 @@
           </div>
         </div>
 
+        <!-- COUPON CODE INPUT -->
+        <div class="f-group">
+          <label>Coupon Code (Optional)</label>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" class="f-input" placeholder="Enter coupon e.g. NUKE1" style="text-transform:uppercase;" />
+            <button type="button" class="coupon-apply-btn" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="coupon-msg" id="couponMsg"></div>
+        </div>
+
         <div class="total-box">
-          <span>Total Amount</span>
-          <span id="totalPriceDisplay" style="color:var(--emerald); font-size:20px;">Price TBA</span>
+          <div>
+            <span>Total Amount</span>
+            <div id="discountSubText" style="font-size:11.5px; color:var(--gold); display:none;"></div>
+          </div>
+          <span id="totalPriceDisplay" style="color:var(--emerald); font-size:20px;">₹0/-</span>
         </div>
 
         <button type="button" class="mc-buy-btn" style="--c:#2EE9A6;" onclick="goToPayment()">Proceed to UPI Payment ➔</button>
@@ -1114,7 +1202,7 @@
       <!-- STEP 2 -->
       <div id="stepPayment" style="display:none;">
         <p style="text-align:center; font-size:13px; color:var(--muted); margin:0 0 12px;">
-          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:var(--emerald);">Price TBA</strong>
+          Scan QR or copy UPI ID to pay <strong id="payAmountText" style="color:var(--emerald);">₹0/-</strong>
         </p>
 
         <div class="qr-wrap">
@@ -1165,14 +1253,37 @@
     const PAYEE_NAME = "Ankush Sarkar";
     const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1576160823108444210/nKvfSN7N4QlsvNQ7Jevjx4NrdXs1QkOOJY-BdaK_lwYtEIe5z8qmktYYU8-XEtd8yig4";
 
+    const ACTIVE_COUPON_CODE = "NUKE1";
+    const COUPON_DISCOUNT_PERCENT = 5;
+
     let currentItem = "";
     let unitPrice = 0;
     let currentQty = 1;
     let allowMultiple = false;
     let selectedScreenshotFile = null;
+    let appliedCoupon = null;
 
-    function formatPrice(amount) {
-      return amount > 0 ? `₹${amount}/-` : "Price TBA";
+    // Show Coupon Popup when redirected from Home Page (?from=home) if not already used
+    window.addEventListener('load', () => {
+      const params = new URLSearchParams(window.location.search);
+      const isFromHome = params.get('from') === 'home' || (document.referrer && document.referrer.includes(window.location.hostname));
+      const hasPurchasedBefore = localStorage.getItem('nk_has_purchased') === 'true';
+      const usedCoupons = JSON.parse(localStorage.getItem('nk_used_coupons') || '[]');
+
+      if (isFromHome && !hasPurchasedBefore && !usedCoupons.includes(ACTIVE_COUPON_CODE)) {
+        document.getElementById('couponPromoModal').style.display = 'flex';
+      }
+    });
+
+    function closePromoPopup() {
+      document.getElementById('couponPromoModal').style.display = 'none';
+    }
+
+    function copyPromoCode() {
+      navigator.clipboard.writeText(ACTIVE_COUPON_CODE);
+      const btn = document.getElementById('copyPromoBtn');
+      btn.textContent = "✅ Copied!";
+      setTimeout(() => { btn.textContent = "📋 Copy Code"; }, 1800);
     }
 
     function previewChat(prefix, color) {
@@ -1197,11 +1308,14 @@
       currentQty = 1;
       allowMultiple = isKey;
       selectedScreenshotFile = null;
+      appliedCoupon = null;
 
       document.getElementById('modalHeaderTitle').textContent = "🛒 " + itemName;
       document.getElementById('selectedItemLabel').textContent = itemName;
       document.getElementById('qtyValue').textContent = "1";
       document.getElementById('qtySection').style.display = isKey ? "block" : "none";
+      document.getElementById('couponInput').value = "";
+      document.getElementById('couponMsg').style.display = "none";
       document.getElementById('utrInput').value = "";
       document.getElementById('screenshotInput').value = "";
       document.getElementById('screenshotPreview').style.display = "none";
@@ -1225,8 +1339,67 @@
       updateTotal();
     }
 
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msgEl = document.getElementById('couponMsg');
+      msgEl.style.display = "block";
+
+      if (!code) {
+        appliedCoupon = null;
+        msgEl.style.color = "#FF4D6D";
+        msgEl.textContent = "❌ Please enter a coupon code.";
+        updateTotal();
+        return;
+      }
+
+      if (code !== ACTIVE_COUPON_CODE) {
+        appliedCoupon = null;
+        msgEl.style.color = "#FF4D6D";
+        msgEl.textContent = "❌ Invalid coupon code!";
+        updateTotal();
+        return;
+      }
+
+      const hasPurchasedBefore = localStorage.getItem('nk_has_purchased') === 'true';
+      const usedCoupons = JSON.parse(localStorage.getItem('nk_used_coupons') || '[]');
+
+      if (hasPurchasedBefore || usedCoupons.includes(ACTIVE_COUPON_CODE)) {
+        appliedCoupon = null;
+        msgEl.style.color = "#FF4D6D";
+        msgEl.textContent = "❌ Coupon NUKE1 is only valid once on your first purchase!";
+        updateTotal();
+        return;
+      }
+
+      appliedCoupon = ACTIVE_COUPON_CODE;
+      msgEl.style.color = "var(--emerald)";
+      msgEl.textContent = "✅ Coupon NUKE1 applied! 5% OFF unlocked.";
+      updateTotal();
+    }
+
+    function getFinalAmount() {
+      const baseTotal = unitPrice * currentQty;
+      if (appliedCoupon === ACTIVE_COUPON_CODE) {
+        const discount = +(baseTotal * (COUPON_DISCOUNT_PERCENT / 100)).toFixed(2);
+        return +(baseTotal - discount).toFixed(2);
+      }
+      return baseTotal;
+    }
+
     function updateTotal() {
-      document.getElementById('totalPriceDisplay').textContent = formatPrice(unitPrice * currentQty);
+      const baseTotal = unitPrice * currentQty;
+      const finalTotal = getFinalAmount();
+      const subText = document.getElementById('discountSubText');
+
+      if (appliedCoupon) {
+        const saved = +(baseTotal - finalTotal).toFixed(2);
+        subText.style.display = "block";
+        subText.textContent = `5% Off Applied (Saved ₹${saved})`;
+        document.getElementById('totalPriceDisplay').innerHTML = `<span style="text-decoration:line-through; color:var(--muted); font-size:14px; margin-right:6px;">₹${baseTotal}</span>₹${finalTotal}/-`;
+      } else {
+        subText.style.display = "none";
+        document.getElementById('totalPriceDisplay').textContent = `₹${baseTotal}/-`;
+      }
     }
 
     function copyUpiId() {
@@ -1249,12 +1422,12 @@
         return;
       }
 
-      const total = unitPrice * currentQty;
-      const note = encodeURIComponent(`${ign} (${discord}) - ${currentQty}x ${currentItem}`);
-      const amountParam = total > 0 ? `&am=${total}` : "";
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}${amountParam}&cu=INR&tn=${note}`;
+      const finalTotal = getFinalAmount();
+      const couponTag = appliedCoupon ? ` [${appliedCoupon}]` : "";
+      const note = encodeURIComponent(`${ign} (${discord}) - ${currentQty}x ${currentItem}${couponTag}`);
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(MY_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${finalTotal}&cu=INR&tn=${note}`;
 
-      document.getElementById('payAmountText').textContent = formatPrice(total);
+      document.getElementById('payAmountText').textContent = `₹${finalTotal}/-`;
       document.getElementById('upiDirectLink').href = upiUrl;
 
       document.getElementById('stepDetails').style.display = "none";
@@ -1311,8 +1484,9 @@
 
       const ign = document.getElementById('mcUsername').value.trim();
       const discord = document.getElementById('discordUser').value.trim();
-      const total = unitPrice * currentQty;
-      const priceText = formatPrice(total);
+      const finalTotal = getFinalAmount();
+      const priceText = `₹${finalTotal}/-`;
+      const couponText = appliedCoupon ? `${appliedCoupon} (5% OFF)` : "None";
       const orderId = "NK-" + Math.floor(100000 + Math.random() * 900000);
 
       const btn = document.getElementById('confirmPayBtn');
@@ -1333,6 +1507,7 @@
                 { name: "Discord Username", value: `\`${discord}\``, inline: true },
                 { name: "Item Purchased", value: `**${currentQty}x ${currentItem}**`, inline: true },
                 { name: "Amount Paid", value: `**${priceText}**`, inline: true },
+                { name: "Coupon Used", value: `\`${couponText}\``, inline: true },
                 { name: "UTR / Ref ID", value: `\`${utr}\``, inline: true }
               ],
               image: { url: `attachment://${fileName}` },
@@ -1351,14 +1526,24 @@
       btn.textContent = "✅ I Have Paid — Verify Order";
       btn.disabled = false;
 
+      // Mark UTR, Coupon & First Purchase as used
       usedUtrs.push(utr);
       localStorage.setItem('nk_used_utrs', JSON.stringify(usedUtrs));
+      localStorage.setItem('nk_has_purchased', 'true');
+      if (appliedCoupon) {
+        let usedCoupons = JSON.parse(localStorage.getItem('nk_used_coupons') || '[]');
+        if (!usedCoupons.includes(appliedCoupon)) {
+          usedCoupons.push(appliedCoupon);
+          localStorage.setItem('nk_used_coupons', JSON.stringify(usedCoupons));
+        }
+      }
 
       document.getElementById('receiptBox').innerHTML = `
         <strong>Order ID:</strong> ${orderId}<br>
         <strong>Minecraft (IGN):</strong> ${ign}<br>
         <strong>Discord:</strong> ${discord}<br>
         <strong>Item:</strong> ${currentQty}x ${currentItem}<br>
+        <strong>Coupon:</strong> ${couponText}<br>
         <strong>Amount Paid:</strong> ${priceText}<br>
         <strong>UTR ID:</strong> ${utr}<br>
         <strong>Screenshot:</strong> <span style="color:var(--emerald);">Uploaded ✓</span><br>
